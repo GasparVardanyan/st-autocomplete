@@ -2677,11 +2677,11 @@ void autocomplete (const Arg * arg)
 				for (size_t i = 0; i < complen_prev; i++)
 					ttywrite ((char []) { '\b' }, 1, 1);	// ACMPL_ISSUE: I'm not sure that this is the right way
 				complen_prev = 0;
-				ttywrite (target, targetlen, 0);
+				ttywrite (target, targetlen, 0);		// ACMPL_ISSUE: I'm not sure that this is a right solution
 			}
 		}
 
-		return; // there is a issue with multiple undos
+		return;
 	}
 
 // Check for command change
