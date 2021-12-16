@@ -104,10 +104,26 @@ if ($cmd eq 'word-complete') {
 
 my $lines = [];
 
+my $last_line = -1;
+my $lines_after_cursor = 0;
+
 while (<STDIN>)
 {
-	push @{$lines}, $_;
+	$last_line++;
+
+	if ($last_line <= $cursor_row)
+	{
+		push @{$lines}, $_;
+	}
+	else
+	{
+		unshift @{$lines}, $_;
+		$cursor_row++;
+		$lines_after_cursor++;
+	}
 }
+
+$cursor_row = $last_line;
 
 # read the word behind the cursor
 $_ = substr(@{$lines} [$cursor_row], 0, $cursor_column); # get the current line up to the cursor...
@@ -199,7 +215,16 @@ sub find_match {
 # mutually recursive call.
 sub skip_duplicates {
     my $self = $_[0];
-    my $completion = shift @{$self->{matches_in_row}}; # get the rightmost one
+	my $current_row = $_[2];
+	my $completion;
+	if ($current_row >= $lines_after_cursor)
+	{
+		$completion = shift @{$self->{matches_in_row}}; # get the rightmost one
+	}
+	else
+	{
+		$completion = pop @{$self->{matches_in_row}}; # get the rightmost one
+	}
 
     # check for duplicates
     if (exists $self->{already_completed}{$completion}) {
@@ -249,6 +274,15 @@ sub calc_match_coords {
         delete $self->{highlight};
     }
     # () # TODO: what does () do in perl ????
+
+	if ($linenum >= $lines_after_cursor)
+	{
+		$linenum -= $lines_after_cursor;
+	}
+	else
+	{
+		$linenum = $last_line - $linenum;
+	}
 
     # $self->{highlight} = [$beg_row, $beg_col, $end_row, $end_col];
     $self->{highlight} = [$linenum, $beg, $end];
