@@ -128,7 +128,7 @@ $cursor_row = $last_line;
 # read the word behind the cursor
 $_ = substr(@{$lines} [$cursor_row], 0, $cursor_column); # get the current line up to the cursor...
 s/.*?($char_class_to_complete*)$/$1/;                 # ...and read the last word from it
-my $word_to_complete = $_;
+my $word_to_complete = quotemeta;
 
 # ignore the completed word itself
 $self->{already_completed}{$word_to_complete} = 1;
@@ -284,6 +284,7 @@ sub calc_match_coords {
 		$linenum = $last_line - $linenum;
 	}
 
+	# ACMPL_ISSUE: multi-line completions don't work
     # $self->{highlight} = [$beg_row, $beg_col, $end_row, $end_col];
     $self->{highlight} = [$linenum, $beg, $end];
 }
