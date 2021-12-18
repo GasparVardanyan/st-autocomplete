@@ -2635,6 +2635,8 @@ void autocomplete (const Arg * arg)
 	static char completion [1000] = {0};		// ACMPL_ISSUE: why 1000? dynamically allocate char array of size term.col
 	static size_t complen_prev = 0;		// NOTE: always clear this variable after clearing completion
 
+	static int cx, cy;
+
 // Check for deactivation
 
 	if (acmpl_cmdindex == ACMPL_DEACTIVATE)
@@ -2704,19 +2706,13 @@ void autocomplete (const Arg * arg)
 	if (active == 0)
 	{
 		acmpl_cmdindex_prev = acmpl_cmdindex;
+		cx = term.c.x;
+		cy = term.c.y;
 
 //     Write st buffer to a temp file
 
 		stbuffile = tmpnam (NULL);		// check for return value ...
 										// ACMPL_ISSUE: use coprocesses instead of temp files
-		sprintf (
-			acmpl,
-			"cat %100s | st-autocomplete %500s %d %d",	// ACMPL_ISSUE: why 100 and 500?
-			stbuffile,
-			acmpl_cmd [acmpl_cmdindex],
-			term.c.y,
-			term.c.x
-		);
 
 		FILE * stbuf = fopen (stbuffile, "w"); // check for opening error ...
 		char * stbufline = malloc (term.col + 2); // check for allocating error ...
@@ -2737,6 +2733,15 @@ void autocomplete (const Arg * arg)
 acmpl_begin:
 
 //     Run st-autocomplete
+
+		sprintf (
+			acmpl,
+			"cat %100s | st-autocomplete %500s %d %d",	// ACMPL_ISSUE: why 100 and 500?
+			stbuffile,
+			acmpl_cmd [acmpl_cmdindex],
+			cy,
+			cx
+		);
 
 		acmpl_exec = popen (acmpl, "r");		// ACMPL_ISSUE: popen isn't defined by The Standard. Does it work in BSDs for example?
 												// check for popen error ...

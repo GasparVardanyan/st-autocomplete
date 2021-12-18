@@ -118,7 +118,6 @@ while (<STDIN>)
 	else
 	{
 		unshift @{$lines}, $_;
-		$cursor_row++;
 		$lines_after_cursor++;
 	}
 }
