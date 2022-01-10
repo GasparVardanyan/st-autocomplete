@@ -2637,6 +2637,8 @@ void autocomplete (const Arg * arg)
 
 	static int cx, cy;
 
+	// ACMPL_ISSUE: crashes when term.row is too small
+
 // Check for deactivation
 
 	if (acmpl_cmdindex == ACMPL_DEACTIVATE)
@@ -2722,7 +2724,15 @@ void autocomplete (const Arg * arg)
 			size_t x = 0;
 			for (; x < term.col; x++)
 				utf8encode (term.line [y] [x].u, stbufline + x);
-			stbufline [x] = '\n';
+			if (term.line [y] [x - 1].mode & ATTR_WRAP)
+			{
+				x--;
+				if (y <= cy) cy--;
+			}
+			else
+			{
+				stbufline [x] = '\n';
+			}
 			stbufline [x + 1] = 0;
 			fputs (stbufline, stbuf);
 		}
@@ -2803,10 +2813,25 @@ acmpl_begin:
 		goto acmpl_begin;
 	}
 
+// Count wrapped lines before the current line
+
+	int wl = 0;
+
+	int tl = line;
+
+	for (int l = 0; l < tl; l++)
+		if (term.line [l] [term.col - 1].mode & ATTR_WRAP)
+		{
+			wl++;
+			tl++;
+		}
+
 // Read the new completion and autcomplete
 
-	selstart (beg, line, 0);
-	selextend (end - 1, line, 1, 0);
+	end--;
+
+	selstart (beg, line + wl, 0);
+	selextend (end % term.col, line + wl + end / term.col, 1, 0);
 	xsetsel (getsel ());
 
 	complen_prev = strlen (completion);
