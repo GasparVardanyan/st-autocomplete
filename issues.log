@@ -10,3 +10,4 @@ st-autocomplete/st.c:2848: ACMPL_ISSUE: popen isn't defined by The Standard. Doe
 st-autocomplete/st.c:2862: ACMPL_ISSUE: why 500? use term.col instead
 st-autocomplete/st.c:2885: ACMPL_ISSUE: I'm not sure that this is a right solution
 st-autocomplete/st.c:2894: ACMPL_ISSUE: I'm not sure that this is a right solution
+st-autocomplete/x.c:1846: ACMPL_ISSUE: I'm not sure that this is the right way
