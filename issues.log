@@ -1,13 +1,18 @@
+st-autocomplete/x.c:1846: ACMPL_ISSUE: I'm not sure that this is the right way
 st-autocomplete/st.c:2718: ACMPL_ISSUE: why 1000?
 st-autocomplete/st.c:2724: ACMPL_ISSUE: why 1000? dynamically allocate char array of size term.col
 st-autocomplete/st.c:2727: ACMPL_ISSUE: why 1000? dynamically allocate char array of size term.col
 st-autocomplete/st.c:2732: ACMPL_ISSUE: crashes when term.row is too small
 st-autocomplete/st.c:2774: ACMPL_ISSUE: I'm not sure that this is the right way
 st-autocomplete/st.c:2776: ACMPL_ISSUE: I'm not sure that this is a right solution
+st-autocomplete/st.c:2808: ACMPL_ISSUE: check for return value ...
 st-autocomplete/st.c:2809: ACMPL_ISSUE: use coprocesses instead of temp files
+st-autocomplete/st.c:2811: ACMPL_ISSUE: check for opening error ...
+st-autocomplete/st.c:2812: ACMPL_ISSUE: check for allocating error ...
 st-autocomplete/st.c:2841: ACMPL_ISSUE: why 100 and 500?
 st-autocomplete/st.c:2848: ACMPL_ISSUE: popen isn't defined by The Standard. Does it work in BSDs for example?
+st-autocomplete/st.c:2849: ACMPL_ISSUE: check for popen error ...
+st-autocomplete/st.c:2853: ACMPL_ISSUE: check for scanning error ...
 st-autocomplete/st.c:2862: ACMPL_ISSUE: why 500? use term.col instead
 st-autocomplete/st.c:2885: ACMPL_ISSUE: I'm not sure that this is a right solution
 st-autocomplete/st.c:2894: ACMPL_ISSUE: I'm not sure that this is a right solution
-st-autocomplete/x.c:1846: ACMPL_ISSUE: I'm not sure that this is the right way
