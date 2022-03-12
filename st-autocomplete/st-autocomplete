@@ -135,20 +135,23 @@ $self->{already_completed}{$word_to_complete} = 1;
 print stdout "$word_to_complete\n";
 
 # search for matches
-while (my $completion = find_match($self,
+if ($word_to_complete)
+{
+	while (my $completion = find_match($self,
                                         $word_to_complete,
                                         $self->{next_row} // $cursor_row,
                                         $matcher->($word_to_complete),
                                         $char_class_before,
                                         $char_class_at_end)
-) {
-	calc_match_coords($self,
-					$self->{next_row}+1,
-					$completion);
-	print stdout "$completion @{$self->{highlight}}\n";
-}
+	) {
+		calc_match_coords($self,
+						$self->{next_row}+1,
+						$completion);
+		print stdout "$completion @{$self->{highlight}}\n";
+	}
 
-leave($self);
+	leave($self);
+}
 
 
 
