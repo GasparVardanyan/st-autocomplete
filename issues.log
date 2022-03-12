@@ -1,4 +1,3 @@
-st-autocomplete/x.c:1846: ACMPL_ISSUE: I'm not sure that this is the right way
 st-autocomplete/st.c:2718: ACMPL_ISSUE: why 1000?
 st-autocomplete/st.c:2724: ACMPL_ISSUE: why 1000? dynamically allocate char array of size term.col
 st-autocomplete/st.c:2727: ACMPL_ISSUE: why 1000? dynamically allocate char array of size term.col
@@ -16,3 +15,4 @@ st-autocomplete/st.c:2853: ACMPL_ISSUE: check for scanning error ...
 st-autocomplete/st.c:2862: ACMPL_ISSUE: why 500? use term.col instead
 st-autocomplete/st.c:2885: ACMPL_ISSUE: I'm not sure that this is a right solution
 st-autocomplete/st.c:2894: ACMPL_ISSUE: I'm not sure that this is a right solution
+st-autocomplete/x.c:1846: ACMPL_ISSUE: I'm not sure that this is the right way
