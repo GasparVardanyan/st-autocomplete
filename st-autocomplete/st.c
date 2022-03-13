@@ -2918,14 +2918,23 @@ acmpl_begin:
 			tl++;
 		}
 
-// Read the new completion and autcomplete
+// Autcomplete
+
+	complen_prev = strlen (completion);
+	ttywrite (completion, complen_prev, 0);
+
+	if (line == cy && beg > cx)
+	{
+		beg += complen_prev - targetlen;
+		end += complen_prev - targetlen;
+
+		// ACMPL_ISSUE: highlignthing doesn't work when "line == cy && beg > cx",
+		//				but coordinates are correct...
+	}
 
 	end--;
 
 	selstart (beg, line + wl, 0);
 	selextend (end % term.col, line + wl + end / term.col, 1, 0);
 	xsetsel (getsel ());
-
-	complen_prev = strlen (completion);
-	ttywrite (completion, complen_prev, 0);
 }
