@@ -1,5 +1,7 @@
-[ ] clean up the st-autocomplete script
+[X] clean up the st-autocomplete script
 [ ] fix the bug that autocompletion doesn't
     work when the completion is on the
 	cursor's line, after the cursor
 [ ] fix issues listed in the issues.log
+[ ] fix: highlighting doesn't work on lines
+	longer than term.col
