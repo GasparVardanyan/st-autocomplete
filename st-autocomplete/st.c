@@ -2934,7 +2934,7 @@ acmpl_begin:
 
 	end--;
 
-	selstart (beg, line + wl, 0);
+	selstart (beg % term.col, line + wl + beg / term.col, 0);
 	selextend (end % term.col, line + wl + end / term.col, 1, 0);
 	xsetsel (getsel ());
 }
