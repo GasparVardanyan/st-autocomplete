@@ -155,11 +155,6 @@ if ($word_to_complete) {
 									$char_class_before,
 									$char_class_at_end);
 		if ($completion) {
-			# save the last completed word unless continuing the last search
-			highlight_match($self,
-							$self->{next_row}+1,
-							$completion);
-
 			print stdout $completion." ".join (" ", @{$self->{highlight}})."\n";
 		}
 		else {
@@ -185,7 +180,11 @@ sub highlight_match {
 
 	if ($linenum > $lines_before_cursor)
 	{
-		$linenum = $lines_before_cursor + ($last_line - $lines_before_cursor - ($linenum - $lines_before_cursor));
+		$lline = $last_line - $lines_before_cursor;
+		$linenum -= $lines_before_cursor;
+		$linenum = $lline - $linenum;
+		$linenum += $lines_before_cursor;
+
 		# ACMPL_ISSUE: calculation is wrong, needs to be fixed !!!!!!!!!
 	}
 
@@ -249,6 +248,11 @@ sub skip_duplicates {
         return find_match(@_);
     } else {
         $self->{already_completed}{$completion} = 1;
+
+		highlight_match($self,
+						$self->{next_row}+1,
+						$completion);
+
         return $completion;
     }
 }
