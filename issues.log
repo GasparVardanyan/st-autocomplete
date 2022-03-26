@@ -17,4 +17,3 @@ st-autocomplete/st.c:2862: ACMPL_ISSUE: why 500? use term.col instead
 st-autocomplete/st.c:2885: ACMPL_ISSUE: I'm not sure that this is a right solution
 st-autocomplete/st.c:2894: ACMPL_ISSUE: I'm not sure that this is a right solution
 st-autocomplete/st.c:2931: ACMPL_ISSUE: highlignthing doesn't work when "line == cy && beg > cx",
-st-autocomplete/st-autocomplete:188: ACMPL_ISSUE: calculation is wrong, needs to be fixed !!!!!!!!!

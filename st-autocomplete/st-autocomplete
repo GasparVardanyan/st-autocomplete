@@ -178,14 +178,12 @@ sub highlight_match {
     my $beg = $-[0];
     my $end = $+[0];
 
-	if ($linenum > $lines_before_cursor)
+	if ($linenum >= $lines_before_cursor)
 	{
 		$lline = $last_line - $lines_before_cursor;
 		$linenum -= $lines_before_cursor;
 		$linenum = $lline - $linenum;
 		$linenum += $lines_before_cursor;
-
-		# ACMPL_ISSUE: calculation is wrong, needs to be fixed !!!!!!!!!
 	}
 
 
