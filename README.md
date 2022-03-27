@@ -51,6 +51,11 @@ Thanks to Stanislav Seletskiy for various contributions.
 
 Thanks to Bao Haojun for the great idea of [skeleton-complete](https://github.com/baohaojun/skeleton-complete).
 
+On Suckless' Website
+--------------------
+
+[https://st.suckless.org/patches/autocomplete/](https://st.suckless.org/patches/autocomplete/)
+
 Copyright
 ---------
 
