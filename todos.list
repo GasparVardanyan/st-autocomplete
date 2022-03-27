@@ -5,3 +5,5 @@
 [ ] fix issues listed in the issues.log
 [X] fix: highlighting doesn't work on lines
 	longer than term.col and lines after term.row
+[ ] [^[:print:]] characters are replaced with '?'
+	to avoid crash. is there a better solution?

@@ -28,6 +28,8 @@ while (<stdin>)
 {
 	$last_line++;
 
+	s/[^[:print:]]/?/g;
+
 	if ($last_line < $cursor_row)
 	{
 		unshift @{$lines1}, $_;
