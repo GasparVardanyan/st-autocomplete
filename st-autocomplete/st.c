@@ -2864,7 +2864,7 @@ acmpl_begin:
 
 	unsigned line, beg, end;
 
-	acmpl_status = fscanf (acmpl_exec, "%500s %u %u %u\n", completion, & line, & beg, & end);
+	acmpl_status = fscanf (acmpl_exec, "%500[^\n]\n%u\n%u\n%u\n", completion, & line, & beg, & end);
 												// ACMPL_ISSUE: why 500? use term.col instead
 
 // Exit if no completions found

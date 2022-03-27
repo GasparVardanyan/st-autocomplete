@@ -155,7 +155,7 @@ if ($word_to_complete) {
 									$char_class_before,
 									$char_class_at_end);
 		if ($completion) {
-			print stdout $completion." ".join (" ", @{$self->{highlight}})."\n";
+			print stdout $completion."\n".join ("\n", @{$self->{highlight}})."\n";
 		}
 		else {
 			last;
