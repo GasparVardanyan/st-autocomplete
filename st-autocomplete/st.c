@@ -2811,19 +2811,25 @@ void autocomplete (const Arg * arg)
 		FILE * stbuf = fopen (stbuffile, "w"); // ACMPL_ISSUE: check for opening error ...
 		char * stbufline = malloc (term.col + 2); // ACMPL_ISSUE: check for allocating error ...
 
+		int cxp = 0;
+
 		for (size_t y = 0; y < term.row; y++)
 		{
+			if (y == term.c.y) cx += cxp * term.col;
+
 			size_t x = 0;
 			for (; x < term.col; x++)
 				utf8encode (term.line [y] [x].u, stbufline + x);
 			if (term.line [y] [x - 1].mode & ATTR_WRAP)
 			{
 				x--;
-				if (y <= cy) cy--;
+				if (y <= term.c.y) cy--;
+				cxp++;
 			}
 			else
 			{
 				stbufline [x] = '\n';
+				cxp = 0;
 			}
 			stbufline [x + 1] = 0;
 			fputs (stbufline, stbuf);
